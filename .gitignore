@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+coverage/
+*.log
+.DS_Store
+.vite/
+
+# Secrets: never commit real env files. Only .env.example is tracked.
+.env
+.env.*
+!.env.example
+
+# Local Postgres data
+.pgdata/

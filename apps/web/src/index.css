@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Design tokens. Every colour in the app comes from these channels through tailwind.config.ts,
+ * so a token works in both themes and supports opacity (bg-risk/12). Change colours here only.
+ * Light is the default; dark is used when chosen. Generated from scratchpad/gen_tokens.mjs.
+ */
+:root,
+:root[data-theme="light"] {
+  --canvas-rgb: 246 248 252;
+  --surface-rgb: 255 255 255;
+  --elevated-rgb: 255 255 255;
+  --raised-rgb: 241 244 250;
+  --line-rgb: 231 234 241;
+  --line-strong-rgb: 213 219 230;
+  --ink-rgb: 24 34 48;
+  --ink-2-rgb: 105 117 134;
+  --muted-rgb: 142 152 171;
+  --brand-rgb: 99 91 255;
+  --brand-deep-rgb: 75 67 224;
+  --brand-dark-rgb: 47 42 153;
+  --brand-soft-rgb: 238 237 255;
+  --brand-pale-rgb: 247 246 255;
+  --brand-ink-rgb: 255 255 255;
+  --coral-rgb: 242 109 94;
+  --lavender-rgb: 139 92 246;
+  --sky-rgb: 50 133 245;
+  --amber-rgb: 245 158 11;
+  --green-rgb: 22 163 106;
+  --red-rgb: 239 83 80;
+  --teal-rgb: 20 184 166;
+  --done-rgb: 18 134 90;
+  --risk-rgb: 217 63 63;
+  --blocked-rgb: 180 83 9;
+  --needs-rgb: 124 58 237;
+  --progress-rgb: 29 111 224;
+  --today-rgb: 99 91 255;
+  --shadow-elevated: 0 1px 2px rgb(24 34 48 / 0.06), 0 8px 24px rgb(24 34 48 / 0.08);
+  --gradient-brand: linear-gradient(135deg, rgb(var(--brand-rgb)) 0%, rgb(var(--sky-rgb)) 100%);
+  --shadow-menu: 0 6px 20px rgb(24 34 48 / 0.12);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --canvas-rgb: 14 19 32;
+  --surface-rgb: 22 28 45;
+  --elevated-rgb: 27 34 53;
+  --raised-rgb: 31 39 64;
+  --line-rgb: 42 51 80;
+  --line-strong-rgb: 58 69 102;
+  --ink-rgb: 238 242 250;
+  --ink-2-rgb: 167 176 196;
+  --muted-rgb: 124 134 160;
+  --brand-rgb: 139 133 255;
+  --brand-deep-rgb: 165 160 255;
+  --brand-dark-rgb: 217 215 255;
+  --brand-soft-rgb: 38 36 80;
+  --brand-pale-rgb: 26 28 56;
+  --brand-ink-rgb: 14 19 32;
+  --coral-rgb: 245 137 123;
+  --lavender-rgb: 167 139 250;
+  --sky-rgb: 106 168 255;
+  --amber-rgb: 251 191 36;
+  --green-rgb: 63 203 138;
+  --red-rgb: 244 124 122;
+  --teal-rgb: 79 214 196;
+  --done-rgb: 63 203 138;
+  --risk-rgb: 244 124 122;
+  --blocked-rgb: 251 191 36;
+  --needs-rgb: 167 139 250;
+  --progress-rgb: 106 168 255;
+  --today-rgb: 139 133 255;
+  --shadow-elevated: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
+  --gradient-brand: linear-gradient(135deg, rgb(var(--brand-rgb)) 0%, rgb(var(--sky-rgb)) 100%);
+  --shadow-menu: 0 4px 16px rgb(0 0 0 / 0.5);
+  color-scheme: dark;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--brand-rgb));
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Motion: short entrances for overlays and menus, and a soft shimmer for loading. */
+@keyframes motion-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes motion-pop {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes motion-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes motion-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+.motion-dialog { animation: motion-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.motion-menu { animation: motion-pop 140ms ease-out; }
+.motion-overlay { animation: motion-fade 160ms ease-out; }
+.motion-shimmer {
+  background-image: linear-gradient(90deg, transparent 0%, rgb(var(--surface-rgb) / 0.7) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: motion-shimmer 1.4s linear infinite;
+}
+
+/* Motion only answers an action. Respect reduced motion everywhere. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.density-compact {
+  --row-h: 36px;
+}
+.density-comfortable {
+  --row-h: 52px;
+}
+
+/* Weekly report: plain document when printed. */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .report-page {
+    color: #000;
+    background: #fff;
+  }
+}

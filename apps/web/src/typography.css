@@ -1,0 +1,33 @@
+/*
+ * Type system. Every heading in the app uses one of these classes, so size, weight and
+ * tracking match across pages. Sizes come from the scale in tailwind.config.ts.
+ *   page-title     the title of a page or a record (28px bold)
+ *   section-title  a section or dialog heading (18px semibold)
+ *   card-title     a heading inside a card or panel (16px semibold)
+ *   group-title    a small label that groups rows (13px semibold, secondary colour)
+ *   eyebrow        an uppercase kicker above a title (11px)
+ *   display-title a large presentation heading (40px)
+ */
+  .page-title {
+    @apply text-xl font-bold tracking-tight text-ink;
+  }
+  .section-title {
+    @apply text-section font-semibold tracking-tight text-ink;
+  }
+  .card-title {
+    @apply text-md font-semibold text-ink;
+  }
+  .group-title {
+    @apply text-sm font-semibold text-ink-2;
+  }
+  .eyebrow {
+    @apply text-2xs font-semibold uppercase tracking-wide text-muted;
+  }
+  .display-title {
+    @apply text-display font-bold tracking-tight text-ink;
+  }
+
+/* One body size across the app: 14px, the base of the scale. */
+body {
+  @apply text-base;
+}

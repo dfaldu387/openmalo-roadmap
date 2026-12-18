@@ -1,0 +1,30 @@
+{
+  "name": "openmalo-roadmap",
+  "private": true,
+  "version": "0.1.0",
+  "description": "OpenMalo Roadmap: client project-delivery tracker",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,green \"npm:dev:api\" \"npm:dev:web\"",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:status": "node --env-file-if-exists=.env db/migrate.mjs status",
+    "db:create": "node --env-file-if-exists=.env db/migrate.mjs create",
+    "db:drop": "node --env-file-if-exists=.env db/migrate.mjs drop",
+    "db:seed": "node --env-file-if-exists=.env db/seed.mjs",
+    "dev:api": "npm run dev -w @roadmap/api",
+    "dev:web": "npm run dev -w @roadmap/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.5"
+  }
+}
